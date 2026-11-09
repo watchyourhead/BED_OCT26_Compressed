@@ -48,7 +48,7 @@ app.get('/categories', (req, res) => {
 
 // ---------------------------------------------------------------------
 // Session 2 IPL: routes that read and write the Author table in the
-// NP Bookstore database (AuthorID smallint, Name varchar(50)).
+// NPBookstore database (AuthorID smallint, Name varchar(50)).
 // Every route follows the same shape:
 //   read the request, connect, run the query, send a response,
 //   and always close the connection in finally.
@@ -112,7 +112,7 @@ app.get('/authors/:id', async (req, res) => {
 });
 
 // POST /authors: add an author.
-// No NP Bookstore primary key is IDENTITY, so the client sends the id.
+// No NPBookstore primary key is IDENTITY, so the client sends the id.
 // A duplicate id breaks the primary key and ends up in catch as a 500.
 app.post('/authors', async (req, res) => {
   const { id, name } = req.body;

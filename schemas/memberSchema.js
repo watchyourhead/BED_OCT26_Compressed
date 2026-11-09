@@ -1,6 +1,6 @@
 const Joi = require('joi');
 
-// Rules for POST /members. They mirror the Member table in NP Bookstore.
+// Rules for POST /members. They mirror the Member table in NPBookstore.
 const memberSchema = Joi.object({
   name: Joi.string().max(50).required(),
   address: Joi.string().max(150).allow('', null),
