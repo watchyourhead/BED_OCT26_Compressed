@@ -52,6 +52,9 @@ app.delete('/books/:isbn/copies/:copyNo', bookCopyController.deleteCopy);
 app.put('/books/:isbn/copies/:copyNo/rent', bookCopyController.rentCopy);
 app.put('/books/:isbn/copies/:copyNo/return', bookCopyController.returnCopy);
 
+// OAL Lab 11: Add a Copy
+app.post('/books/:isbn/copies', bookCopyController.createCopy);
+
 app.listen(port, () => {
   console.log(`bookcat-api listening on http://localhost:${port}`);
 });

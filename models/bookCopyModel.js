@@ -101,5 +101,29 @@ async function deleteCopy(isbn, copyNo) {
   }
 }
 
+// Adds a copy (OAL Lab 11). Returns the new row.
+// Status 'D' = available. DateIn is set here, not left to the column
+// default: DEFAULT GETDATE() into a smalldatetime rounds to the nearest
+// minute, so about half the time it lands in the future and
+// CHECK (DateIn <= GETDATE()) refuses it (error 547, a 500).
+async function addCopy(isbn, copyNo, rentalRate) {
+  let connection;
+  try {
+    connection = await sql.connect(dbConfig);
+    const result = await connection.request()
+      .input('isbn', sql.Char(10), isbn)
+      .input('copyNo', sql.TinyInt, copyNo)
+      .input('rentalRate', sql.SmallMoney, rentalRate)
+      .query(`INSERT INTO BookCopy
+                (ISBN, CopyNo, RentalRate, Status, DateIn)
+              OUTPUT INSERTED.*
+              VALUES (@isbn, @copyNo, @rentalRate, 'D',
+                      CAST(GETDATE() AS date))`);
+    return result.recordset[0];
+  } finally {
+    if (connection) await connection.close();
+  }
+}
+
 module.exports = {
-  getCopy, checkAvailable, markRented, markReturned, updateRate, deleteCopy };
+  getCopy, checkAvailable, markRented, markReturned, updateRate, deleteCopy, addCopy };
