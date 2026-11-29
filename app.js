@@ -6,6 +6,7 @@
 // =====================================================================
 
 const express = require('express');
+const bookController = require('./controllers/bookController');
 const bookCopyController = require('./controllers/bookCopyController');
 const sql = require('mssql');           // still used by the routes below
 const dbConfig = require('./dbConfig');
@@ -203,129 +204,11 @@ app.delete('/authors/:id', async (req, res) => {
 });
 
 // ---------------------------------------------------------------------
-// Lab 6 and Lab 10: Book routes
+// Lab 6 and Lab 10: Book (S6 Checkpoint 2: split into MVC)
 // ---------------------------------------------------------------------
-
-// ---------------------------------------------------------------------
-// GET /books  and  GET /books?title=...
-//
-// ?title= is optional. Check first: no title, no WHERE clause.
-// The title is still bound with .input(), so a search never becomes SQL.
-// ---------------------------------------------------------------------
-app.get('/books', async (req, res) => {
-  const { title } = req.query;
-  let connection;
-  try {
-    connection = await sql.connect(dbConfig);
-    const request = connection.request();
-    let query = 'SELECT ISBN, Title, YearPublish, PublisherID, BookCat FROM Book';
-    if (title) {                                                       // only when given
-      query += " WHERE Title LIKE '%' + @title + '%'";
-      request.input('title', sql.VarChar(200), title);
-    }
-    const result = await request.query(query);
-    res.status(200).json(result.recordset);                            // [] is still 200
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Database error' });
-  } finally {
-    if (connection) {
-      try {
-        await connection.close();
-      } catch (closeErr) {
-        console.error('Error closing connection:', closeErr);
-      }
-    }
-  }
-});
-
-// ---------------------------------------------------------------------
-// GET /books/:isbn
-// The ISBN is text: bind it with sql.Char(10), never parseInt.
-// An empty recordset means 404.
-// ---------------------------------------------------------------------
-app.get('/books/:isbn', async (req, res) => {
-  let connection;
-  try {
-    connection = await sql.connect(dbConfig);
-    const request = connection.request();
-    request.input('isbn', sql.Char(10), req.params.isbn);
-    const result = await request.query(
-      'SELECT ISBN, Title, YearPublish, PublisherID, BookCat FROM Book WHERE ISBN = @isbn'
-    );
-    if (!result.recordset[0]) {
-      return res.status(404).json({ error: 'Not found' });
-    }
-    res.status(200).json(result.recordset[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Internal server error' });
-  } finally {
-    if (connection) {
-      try {
-        await connection.close();
-      } catch (closeErr) {
-        console.error('Error closing connection:', closeErr);
-      }
-    }
-  }
-});
-
-// ---------------------------------------------------------------------
-// POST /books
-// Two writes, one decision: Book and BookAuthor are both saved, or
-// neither is. BOTH requests come from transaction.request().
-// ---------------------------------------------------------------------
-app.post('/books', async (req, res) => {
-  const { isbn, title, yearPublish, publisherId, bookCat, authorId } = req.body;
-  let connection;
-  let transaction;
-  try {
-    connection = await sql.connect(dbConfig);
-    transaction = new sql.Transaction(connection);
-    await transaction.begin();
-
-    const bookRequest = transaction.request();          // <-- inside the transaction
-    bookRequest.input('isbn', sql.Char(10), isbn);
-    bookRequest.input('title', sql.VarChar(200), title);
-    bookRequest.input('yearPublish', sql.Char(4), yearPublish);
-    bookRequest.input('publisherId', sql.SmallInt, publisherId);
-    bookRequest.input('bookCat', sql.Char(2), bookCat);
-    const bookResult = await bookRequest.query(
-      `INSERT INTO Book (ISBN, Title, YearPublish, PublisherID, BookCat)
-       OUTPUT INSERTED.*
-       VALUES (@isbn, @title, @yearPublish, @publisherId, @bookCat)`
-    );
-
-    const authorRequest = transaction.request();        // <-- inside the transaction
-    authorRequest.input('isbn', sql.Char(10), isbn);
-    authorRequest.input('authorId', sql.SmallInt, authorId);
-    await authorRequest.query(
-      'INSERT INTO BookAuthor (ISBN, AuthorID) VALUES (@isbn, @authorId)'
-    );
-
-    await transaction.commit();                         // both rows, together
-    res.status(201).json(bookResult.recordset[0]);
-  } catch (err) {
-    console.error(err);
-    if (transaction) {
-      try {
-        await transaction.rollback();                   // undoes BOTH inserts
-      } catch (rollbackErr) {
-        console.error('Error rolling back:', rollbackErr);
-      }
-    }
-    res.status(500).json({ error: 'Internal server error' });
-  } finally {
-    if (connection) {
-      try {
-        await connection.close();
-      } catch (closeErr) {
-        console.error('Error closing connection:', closeErr);
-      }
-    }
-  }
-});
+app.get('/books', bookController.getAllBooks);
+app.get('/books/:isbn', bookController.getBookByIsbn);
+app.post('/books', bookController.createBook);
 
 // ---------------------------------------------------------------------
 // Labs 7 to 9: BookCopy (S6 Checkpoint 1: split into MVC)
