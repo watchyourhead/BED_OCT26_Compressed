@@ -1,0 +1,54 @@
+### =====================================================================
+### Session 5 demos (branch demos/s5-demos). Sections match the slides:
+### LIVE DEMO 1 (Same Requests, Same Answers), LIVE DEMO 2 (Break the Model).
+### VS Code "REST Client" extension, or copy into Postman.
+### Before class: npm install, then run section 1 of requests/s5-demos.sql,
+### then node app.js. Show the folder tree (controllers/, models/) first.
+### =====================================================================
+
+
+### ---------------------------------------------------------------------
+### LIVE DEMO 1: Same Requests, Same Answers (after "app.js After")
+### Every answer matches Session 4's Live Demo 1: the split moved code,
+### not behaviour.
+### ---------------------------------------------------------------------
+
+### 1) Rent: 200, Status 'M'
+PUT http://localhost:3000/books/0099826704/copies/1/rent
+
+### 2) Same request again: 409 "Copy is already rented"
+PUT http://localhost:3000/books/0099826704/copies/1/rent
+
+### 3a) No copy 9: 404 "Not found" (the Model returned null)
+PUT http://localhost:3000/books/0099826704/copies/9/rent
+
+### 3b) Copy 0: 400, Joi's message. The Model never runs.
+PUT http://localhost:3000/books/0099826704/copies/0/rent
+
+### 4) Authors are not split yet, still inside app.js: 200
+GET http://localhost:3000/authors/1
+
+### Reset: put copy 1 back (200), or run section 2 of the .sql
+PUT http://localhost:3000/books/0099826704/copies/1/return
+
+
+### ---------------------------------------------------------------------
+### LIVE DEMO 2: Break the Model (after "What Do I Tell Them?")
+### First, in models/bookCopyModel.js, checkAvailable():
+###   FROM BookCopy  ->  FROM BookCopie
+### Save, stop and restart node app.js. Keep the terminal in view.
+### ---------------------------------------------------------------------
+
+### 1) Rent: 500 { "error": "Database error" }
+###    Terminal: Invalid object name 'BookCopie'. (logged by the Controller's catch)
+PUT http://localhost:3000/books/0099826704/copies/1/rent
+
+### 2) Copy 0 with the broken Model: still 400. Joi stops it first.
+PUT http://localhost:3000/books/0099826704/copies/0/rent
+
+### AFTER THE DEMO: change BookCopie back to BookCopy, save, restart.
+### Then check the rent works again (200) and put the copy back (200).
+PUT http://localhost:3000/books/0099826704/copies/1/rent
+
+###
+PUT http://localhost:3000/books/0099826704/copies/1/return
