@@ -19,8 +19,8 @@ PUT http://localhost:3000/books/0099826704/copies/1/rent
 ### 2) Same request again: 409 "Copy is already rented"
 PUT http://localhost:3000/books/0099826704/copies/1/rent
 
-### 3a) No copy 9: 404 "Not found" (the Model returned null)
-PUT http://localhost:3000/books/0099826704/copies/9/rent
+### 3a) No copy 9 on the test book: 404 "Not found" (the Model returned null)
+PUT http://localhost:3000/books/0000000003/copies/9/rent
 
 ### 3b) Copy 0: 400, Joi's message. The Model never runs.
 PUT http://localhost:3000/books/0099826704/copies/0/rent
