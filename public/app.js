@@ -117,6 +117,9 @@ function errorMessage(status, body) {
   //   409 -> 'Not allowed right now. The server says: ' + reason
   // Use one if per status code. Keep the line below as the last line:
   // it covers 500 and anything else.
+  if (status === 400) return 'Please check what you typed. The server says: ' + reason;
+  if (status === 404) return 'Not found. Check the ISBN and the copy number.';
+  if (status === 409) return 'Not allowed right now. The server says: ' + reason;
 
   return 'Something went wrong on the server. Please try again.';
 }
