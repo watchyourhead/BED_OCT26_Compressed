@@ -133,7 +133,11 @@ function toBook(row) {
   //   title    <- row.Title, or 'Untitled book' if it is missing
   //   category <- categoryLabel(row.BookCat)
   // Watch the capital letters: row.Title, not row.title.
-  return { isbn: '?', title: 'TODO 2', category: '?' };
+  return {
+    isbn: row.ISBN,
+    title: row.Title || 'Untitled book',
+    category: categoryLabel(row.BookCat),
+  };
 }
 
 // TODO 3: clear the old cards, then add one card per book.
@@ -142,6 +146,10 @@ function displayBooks(books) {
   //   1. clear the old cards:   bookList.replaceChildren();
   //   2. for each book, add one card:
   //        books.forEach((book) => { bookList.append(createBookCard(book)); });
+  bookList.replaceChildren();
+  books.forEach((book) => {
+    bookList.append(createBookCard(book));
+  });
 }
 
 async function loadBooks(keyword) {
@@ -161,8 +169,11 @@ async function loadBooks(keyword) {
     //   2. if the response is not ok, throw new Error('HTTP ' + response.status)
     //   3. const data = await response.json();
     // Our API sends the array of books itself. There is no data.docs.
-    // When TODO 1 is written, DELETE the next line.
-    throw new Error('TODO 1 is not done yet');
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+    const data = await response.json();
 
     // PREPARED: transform, then display (needs TODO 2 and TODO 3).
     const books = data.map(toBook);
