@@ -289,8 +289,11 @@ async function addCopy() {
     //   the URL '/books/' + encodeURIComponent(isbn) + '/copies'
     //   method POST, the JSON header, and a body with copyNo and rentalRate
     //   (both turned into numbers).
-    // When the Lab 12 TODO is written, DELETE the next line.
-    throw new Error('Lab 12 TODO is not done yet');
+    const response = await fetch('/books/' + encodeURIComponent(isbn) + '/copies', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ copyNo: Number(copyNo), rentalRate: Number(addRate.value) }),
+    });
 
     const body = await readBody(response);
 
