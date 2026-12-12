@@ -210,8 +210,9 @@ async function changeCopyStatus(action) {
     //   const response = await fetch( THE URL , { method: 'PUT' });
     // action is 'rent' or 'return', so this one line works for both buttons.
     // Without { method: 'PUT' }, fetch sends a GET.
-    // When TODO 4 is written, DELETE the next line.
-    throw new Error('TODO 4 is not done yet');
+    const response = await fetch(copyUrl(isbn, copyNo) + '/' + action, {
+      method: 'PUT',
+    });
 
     const body = await readBody(response);
 
@@ -247,8 +248,11 @@ async function saveRate() {
     //   body:    JSON.stringify({ rentalRate: Number(rateValue.value) })
     // The key name rentalRate must match the Joi key on the server.
     // Number(...) because input.value is always a string ("3.00").
-    // When TODO 5 is written, DELETE the next line.
-    throw new Error('TODO 5 is not done yet');
+    const response = await fetch(copyUrl(isbn, copyNo), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rentalRate: Number(rateValue.value) }),
+    });
 
     const body = await readBody(response);
 
