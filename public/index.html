@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NP Bookstore Counter Desk</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- empty icon: stops a red "favicon.ico 404" line in the Console -->
+  <link rel="icon" href="data:,">
+  <!-- defer: run app.js after the HTML is read (FED Lesson 03) -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>NP Bookstore Counter Desk</h1>
+    <p>This page talks to <strong>your own API</strong>. Open it at
+      <code>http://localhost:3000</code>, not by double-clicking the file.</p>
+  </header>
+
+  <main class="panels">
+
+    <!-- Panel A: Find a Book  (GET /books?title=...) -->
+    <section class="panel" aria-labelledby="find-heading">
+      <h2 id="find-heading">A. Find a Book</h2>
+      <form id="search-form">
+        <label for="keyword">Title keyword</label>
+        <input id="keyword" name="title" type="search" placeholder="e.g. river">
+        <button id="search-button" type="submit">Search</button>
+      </form>
+      <p id="search-status" class="status" role="status"></p>
+      <div id="book-list" class="book-list"></div>
+    </section>
+
+    <!-- Panel B: Rent or Return a Copy  (PUT .../rent and PUT .../return) -->
+    <section class="panel" aria-labelledby="rent-heading">
+      <h2 id="rent-heading">B. Rent or Return a Copy</h2>
+      <form id="rent-form">
+        <label for="rent-isbn">ISBN (10 characters)</label>
+        <input id="rent-isbn" name="isbn" type="text" placeholder="0099826704">
+        <label for="rent-copy">Copy number</label>
+        <input id="rent-copy" name="copyNo" type="number" min="1" placeholder="1">
+        <div class="button-row">
+          <button id="rent-button" type="button">Rent</button>
+          <button id="return-button" type="button" class="secondary">Return</button>
+        </div>
+      </form>
+      <p id="rent-status" class="status" role="status"></p>
+    </section>
+
+    <!-- Panel C: Change a Rental Rate  (PUT .../copies/:copyNo with a JSON body) -->
+    <section class="panel" aria-labelledby="rate-heading">
+      <h2 id="rate-heading">C. Change a Rental Rate</h2>
+      <form id="rate-form">
+        <label for="rate-isbn">ISBN (10 characters)</label>
+        <input id="rate-isbn" name="isbn" type="text" placeholder="0000000003">
+        <label for="rate-copy">Copy number</label>
+        <input id="rate-copy" name="copyNo" type="number" min="1" placeholder="1">
+        <label for="rate-value">New rental rate ($)</label>
+        <input id="rate-value" name="rentalRate" type="number" step="0.01" placeholder="3.00">
+        <button id="rate-button" type="submit">Save rate</button>
+      </form>
+      <p id="rate-status" class="status" role="status"></p>
+    </section>
+
+    <!-- Panel D: Add a Copy  (POST /books/:isbn/copies). OAL Lab 12. -->
+    <section class="panel panel-oal" aria-labelledby="add-heading">
+      <h2 id="add-heading">D. Add a Copy <span class="tag">OAL Lab 12</span></h2>
+      <form id="add-form">
+        <label for="add-isbn">ISBN (10 characters)</label>
+        <input id="add-isbn" name="isbn" type="text" placeholder="0000000003">
+        <label for="add-copy">New copy number (1 to 255)</label>
+        <input id="add-copy" name="copyNo" type="number" min="1" max="255" placeholder="3">
+        <label for="add-rate">Rental rate ($)</label>
+        <input id="add-rate" name="rentalRate" type="number" step="0.01" placeholder="3.00">
+        <button id="add-button" type="submit">Add copy</button>
+      </form>
+      <p id="add-status" class="status" role="status"></p>
+    </section>
+
+  </main>
+</body>
+</html>
