@@ -22,6 +22,9 @@
 
 // Load Express, the library that lets us build a web server and routes.
 const express = require('express');
+// Session 7: Node's built-in 'path' tool. path.join() builds a folder path
+// that works on both Windows and Mac. No npm install needed.
+const path = require('path');
 // Load our three Controllers. Each one is an object full of functions,
 // one function per route (see module.exports at the bottom of each file).
 // './' means "start from the folder this file is in".
@@ -38,8 +41,16 @@ const port = 3000;
 // This line must come before the routes.
 app.use(express.json());
 
+// Session 7: send the files in the public/ folder (index.html, style.css,
+// app.js) to the browser. http://localhost:3000 now opens public/index.html.
+// Like express.json(), this line must come BEFORE the routes.
+// __dirname = the folder this app.js file is in.
+app.use(express.static(path.join(__dirname, 'public')));
+
 // Session 1 OAL: the first two routes (no database, so they may stay here).
 // GET / : send back a plain text greeting. Good for checking the server runs.
+// Session 7: express.static above now answers GET / with public/index.html
+// first, so this greeting is no longer reached. It is kept as a reminder.
 app.get('/', (req, res) => {
   res.send('Hello from bookcat-api!');
 });
