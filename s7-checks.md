@@ -3,14 +3,14 @@
 **Name:**
 **Class:**
 
-Run `s7-reset.sql` in SSMS first. Start your server (`node app.js`) and open **http://localhost:3000**.
+Run `s7-reset.sql` in SSMS first. Start your server (`npm start`) and open **http://localhost:3000**.
 Do each row in order. Type what the page actually showed into **What I saw**, not what you hoped for.
 
 ## Before you start (Part 1, in class)
 
 | Row | Do this | You should see | What I saw |
 |---|---|---|---|
-| 0 | Start the server. Open http://localhost:3000 | The **NP Bookstore Counter Desk** heading and four panels (not "Hello from bookcat-api!", not "Cannot GET /") | |
+| 0 | Start the server. Open http://localhost:3000 | The **NP Bookstore Counter Desk** heading and four panels (not "Hello from bookcat-api!") | |
 
 ## Panel A: Find a Book (Checkpoint 1)
 
@@ -62,7 +62,7 @@ Run `s7-reset.sql` again before row D1.
 | You see | Where to look | What to do |
 |---|---|---|
 | Terminal: `ReferenceError: path is not defined` | server `app.js`, top | Add `const path = require('path');` under the express require |
-| Page: Hello from bookcat-api! | server `app.js` | Move the `express.static` line up, under `express.json()`, above every route |
+| Page: Hello from bookcat-api! | server `app.js`, the terminal, the folders | Restart the server. Then check: the `express.static` line is under `express.json()`, above every route, and `public/` sits next to the server's `app.js` |
 | Page: Wrong way to open this page | the address bar | You double-clicked `index.html`. Go to http://localhost:3000 |
 | Page: Not finished yet: TODO n is not done yet | `public/app.js` | Search for `TODO n`, write it, delete its `throw` line |
 | Console: `data.map is not a function` | TODO 1 | You forgot `await` in `await response.json()` |
@@ -72,7 +72,7 @@ Run `s7-reset.sql` again before row D1.
 | Every error says Something went wrong on the server | TODO 6, or TODO 5 header | Compare with numbers (`status === 404`, not `'404'`). For Panel C, check the `Content-Type` header |
 | Not found for a copy that exists | TODO 4 | You forgot `{ method: 'PUT' }`, so fetch sent a GET |
 | Changed `public/app.js` but nothing changed | the browser | Save, then reload the page (Ctrl+R / Cmd+R). No server restart needed |
-| Changed the server `app.js` but nothing changed | the terminal | Stop the server (Ctrl+C) and run `node app.js` again |
+| Changed the server `app.js` but nothing changed | the terminal | Stop the server (Ctrl+C) and run `npm start` again |
 
 ## Help and AI acknowledgement
 
