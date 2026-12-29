@@ -80,7 +80,12 @@ async function login(req, res) {
 
     // TODO 5 (Checkpoint 3): make a token and send it back.
     //   Replace the next line (the 'Logged in' answer).
-    res.status(200).json({ message: 'Logged in', memberId: account.MemberID, role: account.Role });
+    const token = jwt.sign(
+      { sub: account.MemberID, role: account.Role },
+      process.env.JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+    res.status(200).json({ token });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Database error' });
