@@ -1,9 +1,9 @@
 # Session 7 checks: Who Are You?
 
 Fill in the **What I saw** column as you go. Type what Postman **actually** showed, not what it should show.
-Commit this file with your code ("S7 Part 1", "S7 Checkpoint 1", and so on).
+Commit this file with your code in **Source Control** (messages "S7 Part 1", "S7 Checkpoint 1", and so on). Stay on **main**.
 
-**Before you start a row:** your server runs in Terminal 1 (`npm start`). Every request is a **POST** with **Body, raw, JSON** in Postman.
+**Before you start a row:** your server runs in the VS Code terminal (`npm start`). Every request is a **POST** with **Body, raw, JSON** in Postman.
 Postman shows a `\` before quotes inside a message (`\"memberId\"`). That is normal.
 Run **s7-auth-setup.sql** in SSMS again if a check says "Member already has an account" when you did not expect it.
 
@@ -63,9 +63,9 @@ For each fix-it in the OAL Lab 12 sheet: name the bug, write the fixed line, and
 
 | You see | Where to look | What to do |
 |---|---|---|
-| Terminal: `Cannot find module 'bcryptjs'` or `'jsonwebtoken'` | Terminal 2 | Run `npm install bcryptjs jsonwebtoken`, then `npm start` again in Terminal 1 |
+| Terminal: `Cannot find module 'bcryptjs'` or `'jsonwebtoken'` | the terminal | Stop the server (Ctrl + C), run `npm install bcryptjs jsonwebtoken`, then `npm start` |
 | Terminal: `Cannot find module './controllers/authController'` | the `controllers` folder | `authController.js` must be inside `controllers`, next to `bookController.js` |
-| Postman: `Error: connect ECONNREFUSED` | Terminal 1 | The server is not running. Read the error in Terminal 1, fix it, run `npm start` |
+| Postman: `Error: connect ECONNREFUSED` | the terminal | The server is not running. Read the error in the terminal, fix it, run `npm start` |
 | Postman: `Cannot POST /login` (an HTML page, 404) | server `app.js` | Add the two route lines, save, restart the server |
 | **501** `Not finished yet: write TODO n ...` | `controllers/authController.js` | Write TODO n and delete its `return res.status(501)` line |
 | **400** `"memberId" is required` when you did send it | Postman Body tab | Choose **raw** and **JSON**, not Text |
@@ -75,7 +75,8 @@ For each fix-it in the OAL Lab 12 sheet: name the bug, write the fixed line, and
 | Login always says 401, even with the right password | TODO 4, TODO 2 | Check the order: `bcrypt.compare(value.password, account.PasswordHash)`. Then check SSMS: is the column a hash? |
 | A wrong password gives 200 | TODO 4 | You forgot `await` before `bcrypt.compare` |
 | **500** and terminal `secretOrPrivateKey must have a value` | `.env` | Add `JWT_SECRET=...` to `.env`, save, then restart the server |
-| Changed `.env` or a `.js` file but nothing changed | Terminal 1 | Stop the server (Ctrl + C) and run `npm start` again |
+| Source Control asks for `user.name` and `user.email` | Part 1 sheet, Fix F | Set them once, then click Commit again |
+| Changed `.env` or a `.js` file but nothing changed | the terminal | Stop the server (Ctrl + C) and run `npm start` again |
 
 ## Help and AI acknowledgement
 
