@@ -4,6 +4,7 @@ Fill in the **What I saw** column as you go. Type what Postman **actually** show
 Commit this file with your code ("S7 Part 1", "S7 Checkpoint 1", and so on).
 
 **Before you start a row:** your server runs in Terminal 1 (`npm start`). Every request is a **POST** with **Body, raw, JSON** in Postman.
+Postman shows a `\` before quotes inside a message (`\"memberId\"`). That is normal.
 Run **s7-auth-setup.sql** in SSMS again if a check says "Member already has an account" when you did not expect it.
 
 The two test accounts (made by s7-auth-setup.sql):
@@ -64,6 +65,7 @@ For each fix-it in the OAL Lab 12 sheet: name the bug, write the fixed line, and
 |---|---|---|
 | Terminal: `Cannot find module 'bcryptjs'` or `'jsonwebtoken'` | Terminal 2 | Run `npm install bcryptjs jsonwebtoken`, then `npm start` again in Terminal 1 |
 | Terminal: `Cannot find module './controllers/authController'` | the `controllers` folder | `authController.js` must be inside `controllers`, next to `bookController.js` |
+| Postman: `Error: connect ECONNREFUSED` | Terminal 1 | The server is not running. Read the error in Terminal 1, fix it, run `npm start` |
 | Postman: `Cannot POST /login` (an HTML page, 404) | server `app.js` | Add the two route lines, save, restart the server |
 | **501** `Not finished yet: write TODO n ...` | `controllers/authController.js` | Write TODO n and delete its `return res.status(501)` line |
 | **400** `"memberId" is required` when you did send it | Postman Body tab | Choose **raw** and **JSON**, not Text |
