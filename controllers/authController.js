@@ -69,12 +69,14 @@ async function login(req, res) {
     // TODO 3 (Checkpoint 2): find the account.
     //   Make a variable called account. Use accountModel.getAccount.
     //   No account (null)? Answer 401 with LOGIN_FAILED.
-    return res.status(501).json({ error: 'Not finished yet: write TODO 3 in controllers/authController.js' });
+    const account = await accountModel.getAccount(value.memberId);
+    if (account === null) return res.status(401).json({ error: LOGIN_FAILED });
 
     // TODO 4 (Checkpoint 2): compare the password with the hash.
     //   Make a variable called match. Use bcrypt.compare.
     //   No match (false)? Answer 401 with LOGIN_FAILED.
-    return res.status(501).json({ error: 'Not finished yet: write TODO 4 in controllers/authController.js' });
+    const match = await bcrypt.compare(value.password, account.PasswordHash);
+    if (!match) return res.status(401).json({ error: LOGIN_FAILED });
 
     // TODO 5 (Checkpoint 3): make a token and send it back.
     //   Replace the next line (the 'Logged in' answer).
