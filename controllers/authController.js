@@ -47,12 +47,13 @@ async function register(req, res) {
     // TODO 1 (Checkpoint 1): hash the password.
     //   Make a variable called hash. Use bcrypt.hash with cost 10.
     //   (The cost is how much work it takes to make one hash.)
-    return res.status(501).json({ error: 'Not finished yet: write TODO 1 in controllers/authController.js' });
+    const hash = await bcrypt.hash(value.password, 10);
 
     // TODO 2 (Checkpoint 1): save the account, then answer 201.
     //   Give accountModel.createAccount the member ID and the HASH.
     //   Send 201 with the account it gives back.
-    return res.status(501).json({ error: 'Not finished yet: write TODO 2 in controllers/authController.js' });
+    const account = await accountModel.createAccount(value.memberId, hash);
+    res.status(201).json(account);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Database error' });
