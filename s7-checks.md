@@ -48,6 +48,16 @@ The two test accounts (made by s7-auth-setup.sql):
 | 13 | Look at `iat` and `exp` in the PAYLOAD | `exp` is `iat` + 3600 (one hour later) | |
 | 14 | Log in as member 2 (row 10), paste that token into jwt.io | PAYLOAD shows `"sub": 2` and `"role": "staff"` | |
 
+## OAL Lab 12: Passwords Done Right (Part A)
+
+For each fix-it in the OAL Lab 12 sheet: name the bug, write the fixed line, and say why in one sentence.
+
+| Row | The bug (in your words) | Your fixed line | Why it matters |
+|---|---|---|---|
+| L1 | Fix-it 1: | | |
+| L2 | Fix-it 2: | | |
+| L3 | Fix-it 3: | | |
+
 ## Stuck? Find what you see
 
 | You see | Where to look | What to do |
