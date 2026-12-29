@@ -28,6 +28,7 @@ const express = require('express');
 const authorController = require('./controllers/authorController');
 const bookController = require('./controllers/bookController');
 const bookCopyController = require('./controllers/bookCopyController');
+const authController = require('./controllers/authController');
 
 // Create the app (our server). We add routes to it below.
 const app = express();
@@ -100,6 +101,10 @@ app.put('/books/:isbn/copies/:copyNo/return', bookCopyController.returnCopy);
 // POST to the list of copies of one book = add a new copy to that book.
 // No :copyNo in the path: the new copy number comes in the body.
 app.post('/books/:isbn/copies', bookCopyController.createCopy);
+
+// Session 7: Who Are You?
+app.post('/register', authController.register);
+app.post('/login', authController.login);
 
 // Start the server. Express keeps waiting for requests on the port.
 // The arrow function runs once, when the server is ready.
