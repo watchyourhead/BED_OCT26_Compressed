@@ -102,7 +102,7 @@ app.put('/books/:isbn/copies/:copyNo/return', bookCopyController.returnCopy);
 // No :copyNo in the path: the new copy number comes in the body.
 app.post('/books/:isbn/copies', bookCopyController.createCopy);
 
-// Session 7: Who Are You?
+// Session 8: Who Are You?
 app.post('/register', authController.register);
 app.post('/login', authController.login);
 
