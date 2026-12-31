@@ -26,12 +26,12 @@ Member 3 (Jeremy Law) has no account yet: you make one in Checkpoint 1. His emai
 
 | Row | Send this | You should see | What I saw |
 |---|---|---|---|
-| 1 | POST `/register` `{ "email": "JLaw@freemail.com.sg", "password": "mypassword1" }` | **201** `{ "MemberID": 3, "Role": "member" }` | |
-| 2 | In SSMS: `SELECT * FROM MemberAccount` | Member 3's PasswordHash starts with `$2b$10$`. You cannot see mypassword1 anywhere. | |
-| 3 | Send row 1 again | **409** `Member already has an account` | |
-| 4 | POST `/register` `{ "email": "nobody@freemail.com.sg", "password": "mypassword1" }` | **404** `Member not found` | |
-| 5 | POST `/register` `{ "email": "AhGek@freemail.com.sg", "password": "abc" }` | **400** `"password" length must be at least 8 characters long` | |
-| 6 | POST `/register` `{ "email": "AhGek@freemail.com.sg", "password": "mypassword1", "role": "staff" }` | **400** `"role" is not allowed` | |
+| 1 | POST `/register` `{ "email": "JLaw@freemail.com.sg", "password": "mypassword1" }` | **201** `{ "MemberID": 3, "Role": "member" }` | 201 { "MemberID": 3, "Role": "member" } |
+| 2 | In SSMS: `SELECT * FROM MemberAccount` | Member 3's PasswordHash starts with `$2b$10$`. You cannot see mypassword1 anywhere. | Member 3: $2b$10$... (60 characters). No mypassword1 anywhere. |
+| 3 | Send row 1 again | **409** `Member already has an account` | 409 Member already has an account |
+| 4 | POST `/register` `{ "email": "nobody@freemail.com.sg", "password": "mypassword1" }` | **404** `Member not found` | 404 Member not found |
+| 5 | POST `/register` `{ "email": "AhGek@freemail.com.sg", "password": "abc" }` | **400** `"password" length must be at least 8 characters long` | 400 "password" length must be at least 8 characters long |
+| 6 | POST `/register` `{ "email": "AhGek@freemail.com.sg", "password": "mypassword1", "role": "staff" }` | **400** `"role" is not allowed` | 400 "role" is not allowed |
 
 ## Checkpoint 2: Log In (TODO 3 and 4)
 
