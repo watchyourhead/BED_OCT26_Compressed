@@ -4,6 +4,7 @@ const dbConfig = require('./dbConfig');
 const bookController = require('./controllers/bookController');
 const bookCopyController = require('./controllers/bookCopyController');
 const memberController = require('./controllers/memberController');
+const authController = require('./controllers/authController');
 const logger = require('./middleware/logger');
 const validate = require('./middleware/validate');
 const memberSchema = require('./schemas/memberSchema');
@@ -407,6 +408,12 @@ app.get(
   validate(isbnParamSchema, 'params'),
   bookController.availability
 );
+
+// ---------------------------------------------------------------------
+// Session 8: Who Are You? Register and log in (login by email).
+// ---------------------------------------------------------------------
+app.post('/register', authController.register);
+app.post('/login', authController.login);
 
 // The error handler goes last, after every route.
 app.use(errorHandler);

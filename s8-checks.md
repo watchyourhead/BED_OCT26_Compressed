@@ -20,7 +20,7 @@ Member 3 (Jeremy Law) has no account yet: you make one in Checkpoint 1. His emai
 
 | Row | Send this | You should see | What I saw |
 |---|---|---|---|
-| 0 | POST `/login` with body `{}` | **400** `"email" is required` | |
+| 0 | POST `/login` with body `{}` | **400** `"email" is required` | 400 "email" is required |
 
 ## Checkpoint 1: Register (TODO 1 and 2)
 
