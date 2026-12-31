@@ -37,10 +37,10 @@ Member 3 (Jeremy Law) has no account yet: you make one in Checkpoint 1. His emai
 
 | Row | Send this | You should see | What I saw |
 |---|---|---|---|
-| 7 | POST `/login` `{ "email": "JLaw@freemail.com.sg", "password": "mypassword1" }` | **200** `Logged in`, member 3, role `member` | |
-| 8 | POST `/login` `{ "email": "JLaw@freemail.com.sg", "password": "wrongpass" }` | **401** `Wrong email or password` | |
-| 9 | POST `/login` `{ "email": "nobody@freemail.com.sg", "password": "mypassword1" }` | **401** `Wrong email or password` (the same message as row 8) | |
-| 10 | POST `/login` `{ "email": "meiling@freemail.com.sg", "password": "staff2027" }` | **200** `Logged in`, member 2, role `staff` | |
+| 7 | POST `/login` `{ "email": "JLaw@freemail.com.sg", "password": "mypassword1" }` | **200** `Logged in`, member 3, role `member` | 200 { "message": "Logged in", "memberId": 3, "role": "member" } |
+| 8 | POST `/login` `{ "email": "JLaw@freemail.com.sg", "password": "wrongpass" }` | **401** `Wrong email or password` | 401 Wrong email or password |
+| 9 | POST `/login` `{ "email": "nobody@freemail.com.sg", "password": "mypassword1" }` | **401** `Wrong email or password` (the same message as row 8) | 401 Wrong email or password (same as row 8) |
+| 10 | POST `/login` `{ "email": "meiling@freemail.com.sg", "password": "staff2027" }` | **200** `Logged in`, member 2, role `staff` | 200 { "message": "Logged in", "memberId": 2, "role": "staff" } |
 
 ## OAL Lab 12: Passwords Done Right (Part A)
 
