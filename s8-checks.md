@@ -48,9 +48,9 @@ For each fix-it in the OAL Lab 12 sheet: name the bug, write the fixed line, and
 
 | Row | The bug (in your words) | Your fixed line | Why it matters |
 |---|---|---|---|
-| L1 | Fix-it 1: | | |
-| L2 | Fix-it 2: | | |
-| L3 | Fix-it 3: | | |
+| L1 | Fix-it 1: Aisha reads `role` from the body, so anyone can register as staff. | Remove `role` from `registerSchema` and call `accountModel.createAccount(member.MemberID, hash);` (the table's DEFAULT gives 'member'). | A stranger could make themselves staff. Only the database team makes staff accounts. |
+| L2 | Fix-it 2: Ben compares the typed password with the hash using `===`, so they are never equal and every login gets 401. | `const match = await bcrypt.compare(value.password, account.PasswordHash);` | `===` would only work if the MemberAccount table stored plain passwords, and then a copied database gives away every password. |
+| L3 | Fix-it 3: Chloe sends the whole `account` row, so the answer includes the PasswordHash. | `res.status(200).json({ message: 'Logged in', memberId: account.MemberID, role: account.Role });` | With the hash, an attacker can guess the password offline as fast as their computer allows, and nobody sees the attempts. |
 
 ## Stuck? Find what you see
 
